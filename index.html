@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RuangKreasi AI</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#090d18;
+ color:white;
+}
+header{
+ padding:20px;
+ background:#111827;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #293449;
+}
+.logo{font-size:22px;font-weight:bold;color:#8b9cff}
+button{
+ border:0;
+ padding:12px 18px;
+ border-radius:10px;
+ background:#6658e8;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+main{padding:22px;max-width:1000px;margin:auto}
+.hero{
+ padding:30px 20px;
+ border-radius:18px;
+ background:linear-gradient(135deg,#27245c,#172b49);
+ margin-bottom:25px;
+}
+.hero h1{font-size:32px}
+.hero p{color:#cbd5e1;line-height:1.6}
+h2{margin-top:30px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:14px;
+}
+.card{
+ background:#151d2d;
+ border:1px solid #293449;
+ border-radius:14px;
+ padding:18px;
+}
+.card p{color:#aab5c8;font-size:14px}
+input,textarea,select{
+ width:100%;
+ padding:13px;
+ margin:8px 0 15px;
+ border:1px solid #34415a;
+ border-radius:9px;
+ background:#0d1422;
+ color:white;
+}
+textarea{min-height:110px}
+.panel{
+ background:#151d2d;
+ padding:20px;
+ border-radius:15px;
+ margin-top:18px;
+}
+#hasil{white-space:pre-wrap;color:#cbd5e1}
+footer{text-align:center;padding:30px;color:#8490a5}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">✦ RuangKreasi AI</div>
+ <button onclick="alert('Fitur akun akan dikembangkan berikutnya')">
+  Masuk
+ </button>
+</header>
+
+<main>
+
+<section class="hero">
+ <h1>Wujudkan Imajinasi Menjadi Video</h1>
+ <p>
+ Studio kreatif untuk membuat konsep video animasi 2D,
+ 3D, cerita edukasi, dan konten digital.
+ </p>
+ <button onclick="document.getElementById('studio').scrollIntoView()">
+  Mulai Berkarya
+ </button>
+</section>
+
+<h2>Studio Kreatif</h2>
+
+<div class="grid">
+ <div class="card">
+  <h3>🎨 Animasi 2D</h3>
+  <p>Buat konsep animasi dua dimensi.</p>
+ </div>
+ <div class="card">
+  <h3>🌐 Animasi 3D</h3>
+  <p>Rancang konsep dunia tiga dimensi.</p>
+ </div>
+ <div class="card">
+  <h3>🎭 Karakter</h3>
+  <p>Rancang karakter untuk ceritamu.</p>
+ </div>
+ <div class="card">
+  <h3>📖 Storyboard</h3>
+  <p>Susun adegan video secara teratur.</p>
+ </div>
+</div>
+
+<section id="studio" class="panel">
+ <h2>Studio Video</h2>
+
+ <label>Judul video</label>
+ <input id="judul" placeholder="Contoh: Petualangan di Desa">
+
+ <label>Pilih gaya animasi</label>
+ <select id="gaya">
+  <option>Animasi 2D</option>
+  <option>Animasi 3D</option>
+  <option>Animasi Edukasi Islami</option>
+  <option>Animasi Kartun</option>
+ </select>
+
+ <label>Masukkan ide cerita</label>
+ <textarea id="cerita" placeholder="Tuliskan ide video yang ingin dibuat..."></textarea>
+
+ <button onclick="buatKonsep()">Buat Konsep Video</button>
+
+ <div class="panel">
+  <h3>Hasil Konsep</h3>
+  <div id="hasil">Hasil konsep akan muncul di sini.</div>
+ </div>
+</section>
+
+<h2>Komunitas Kreator</h2>
+<div class="card">
+ <h3>🤝 Ruang Komunitas</h3>
+ <p>Tempat berbagi ide, karya, dan inspirasi kreator.</p>
+ <button onclick="alert('Fitur komunitas akan dikembangkan berikutnya')">
+  Lihat Komunitas
+ </button>
+</div>
+
+</main>
+
+<footer>
+ © 2026 RuangKreasi AI
+</footer>
+
+<script>
+function buatKonsep(){
+ const judul=document.getElementById('judul').value;
+ const gaya=document.getElementById('gaya').value;
+ const cerita=document.getElementById('cerita').value;
+
+ if(!judul || !cerita){
+  alert('Isi judul dan ide cerita terlebih dahulu.');
+  return;
+ }
+
+ document.getElementById('hasil').innerText=
+ 'JUDUL: '+judul+
+ '\nGAYA: '+gaya+
+ '\n\nIDE CERITA:\n'+cerita+
+ '\n\nKONSEP ADEGAN:\n'+
+ 'Adegan 1: Perkenalan cerita.\n'+
+ 'Adegan 2: Munculnya masalah.\n'+
+ 'Adegan 3: Penyelesaian cerita.\n'+
+ 'Adegan 4: Penutup.';
+}
+</script>
+
+</body>
+</html>
